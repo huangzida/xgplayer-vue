@@ -13,9 +13,9 @@ A Vue 3 component wrapper for [xgplayer](https://github.com/bytedance/xgplayer).
 ## Installation
 
 ```bash
-npm install xgplayer-vue
+npm install xgplayer-vue3
 # or
-pnpm add xgplayer-vue
+pnpm add xgplayer-vue3
 ```
 
 ## Usage
@@ -24,7 +24,7 @@ You don't need to import any CSS files, they are automatically injected when the
 
 ```vue
 <script setup lang="ts">
-import { XGPlayer } from 'xgplayer-vue';
+import { XGPlayer } from 'xgplayer-vue3';
 
 const playerConfig = {
   url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
@@ -44,7 +44,7 @@ const playerConfig = {
 
 ```vue
 <script setup lang="ts">
-import { XGPlayer } from 'xgplayer-vue'
+import { XGPlayer } from 'xgplayer-vue3'
 
 const testUrl = 'https://media.w3.org/2010/05/sintel/trailer.mp4'
 

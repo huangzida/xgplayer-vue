@@ -1,17 +1,17 @@
 {
-  "name": "xgplayer-vue",
+  "name": "xgplayer-vue3",
   "type": "module",
   "version": "0.0.1",
   "packageManager": "pnpm@10.25.0",
   "description": "Vue 3 component for xgplayer",
   "author": "huangzida <398926656@qq.com>",
   "license": "MIT",
-  "homepage": "https://github.com/huangzida/xgplayer-vue#readme",
+  "homepage": "https://github.com/huangzida/xgplayer-vue3#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/huangzida/xgplayer-vue.git"
+    "url": "git+https://github.com/huangzida/xgplayer-vue3.git"
   },
-  "bugs": "https://github.com/huangzida/xgplayer-vue/issues",
+  "bugs": "https://github.com/huangzida/xgplayer-vue3/issues",
   "keywords": [
     "xgplayer",
     "vue",

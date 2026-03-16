@@ -6,7 +6,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "xgplayer-vue": ["./src/index.ts"],
+      "xgplayer-vue3": ["./src/index.ts"]
     },
     "resolveJsonModule": true,
     "types": ["node", "vitest/globals"],

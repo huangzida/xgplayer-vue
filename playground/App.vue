@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { XGPlayer } from 'xgplayer-vue'
+import { XGPlayer } from 'xgplayer-vue3'
 
 const testUrl = 'https://media.w3.org/2010/05/sintel/trailer.mp4'
 const testPoster = 'https://media.w3.org/2010/05/sintel/poster.png'

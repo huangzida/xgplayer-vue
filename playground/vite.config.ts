@@ -16,7 +16,7 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: 'xgplayer-vue',
+        find: 'xgplayer-vue3',
         replacement: resolve(currentDir, '../dist/index.mjs'),
       },
       {
