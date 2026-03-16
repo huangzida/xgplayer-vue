@@ -34,6 +34,7 @@ const playerInstanceRef = ref<any>(null)
 const currentIndex = ref(0)
 // 存储每个片段的实际时长
 const chunkDurations = ref<number[]>([])
+const resumeAfterSourceChange = ref(false)
 
 /**
  * 设置播放器事件监听器
@@ -48,6 +49,10 @@ function handlePlayerEvents(playerInstance: any) {
       // 重新添加标签到播放器
       addTags(currentIndex.value)
     }
+    if (resumeAfterSourceChange.value) {
+      resumeAfterSourceChange.value = false
+      playerInstance.play()
+    }
   })
 
   // 监听播放结束事件
@@ -56,6 +61,7 @@ function handlePlayerEvents(playerInstance: any) {
     if (props.urls && props.urls.length > 1) {
       const nextIndex = currentIndex.value + 1
       if (nextIndex < props.urls.length) {
+        resumeAfterSourceChange.value = true
         currentIndex.value = nextIndex
         return
       }
@@ -309,6 +315,9 @@ watch(
   () => currentIndex.value,
   (newIndex) => {
     if (playerInstanceRef.value && props.urls && props.urls[newIndex]) {
+      const shouldResume
+        = resumeAfterSourceChange.value || !playerInstanceRef.value.paused
+      resumeAfterSourceChange.value = shouldResume
       playerInstanceRef.value.src = props.urls[newIndex]
       // 更新片段信息插件
       updateChunkInfo(newIndex)

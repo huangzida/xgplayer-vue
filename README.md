@@ -8,6 +8,7 @@ A Vue 3 component wrapper for [xgplayer](https://github.com/bytedance/xgplayer).
 - 🎨 **Tailwind CSS**: Built-in Tailwind CSS support for custom plugins and controls.
 - 🚀 **Vue 3**: Native Vue 3 implementation with TypeScript support.
 - 🧩 **Plugins**: Includes useful plugins like Next/Prev chunk buttons.
+- 🔁 **Multi-chunk Playback**: Supports switching and continuous playback across multiple video segments.
 
 ## Installation
 
@@ -32,6 +33,29 @@ const playerConfig = {
   width: '100%',
   height: '100%',
 };
+</script>
+
+<template>
+  <XGPlayer v-bind="playerConfig" />
+</template>
+```
+
+## Multi-chunk Playback
+
+```vue
+<script setup lang="ts">
+import { XGPlayer } from 'xgplayer-vue'
+
+const testUrl = 'https://media.w3.org/2010/05/sintel/trailer.mp4'
+
+const playerConfig = {
+  title: '测试视频',
+  urls: [testUrl, testUrl],
+  autoplay: false,
+  showChunkButtons: true,
+  width: '100%',
+  height: '100%',
+}
 </script>
 
 <template>
