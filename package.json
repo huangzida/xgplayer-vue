@@ -48,39 +48,39 @@
     "prepare": "simple-git-hooks"
   },
   "peerDependencies": {
-    "vue": "catalog:framework",
-    "xgplayer": "catalog:framework"
+    "vue": "^3.5.22",
+    "xgplayer": "^3.0.0"
   },
   "dependencies": {
-    "xgplayer-flv": "catalog:framework",
-    "xgplayer-mp4": "catalog:framework"
+    "xgplayer-flv": "^3.0.0",
+    "xgplayer-mp4": "^3.0.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "catalog:cli",
-    "@antfu/ni": "catalog:cli",
-    "@antfu/utils": "catalog:inlined",
-    "@tailwindcss/vite": "catalog:cli",
-    "@types/node": "catalog:types",
-    "@vitejs/plugin-vue": "catalog:framework",
-    "@vue/test-utils": "catalog:testing",
-    "bumpp": "catalog:cli",
-    "eslint": "catalog:cli",
-    "jsdom": "catalog:testing",
-    "lint-staged": "catalog:cli",
-    "publint": "catalog:cli",
-    "sass": "catalog:cli",
-    "simple-git-hooks": "catalog:cli",
-    "tailwindcss": "catalog:cli",
-    "tinyexec": "catalog:testing",
-    "tsx": "catalog:cli",
-    "typescript": "catalog:cli",
-    "vite": "catalog:cli",
-    "vite-plugin-css-injected-by-js": "catalog:cli",
-    "vitest": "catalog:testing",
-    "vitest-package-exports": "catalog:testing",
-    "vue": "catalog:framework",
-    "vue-tsc": "catalog:framework",
-    "yaml": "catalog:testing"
+    "@antfu/eslint-config": "^6.6.1",
+    "@antfu/ni": "^28.0.0",
+    "@antfu/utils": "^9.3.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "@types/node": "^25.0.1",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/test-utils": "^2.4.6",
+    "bumpp": "^10.3.2",
+    "eslint": "^9.39.2",
+    "jsdom": "^26.1.0",
+    "lint-staged": "^16.2.7",
+    "publint": "^0.3.16",
+    "sass": "^1.85.0",
+    "simple-git-hooks": "^2.13.1",
+    "tailwindcss": "^4.2.1",
+    "tinyexec": "^1.0.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "vitest": "^4.0.15",
+    "vitest-package-exports": "^0.1.1",
+    "vue": "^3.5.22",
+    "vue-tsc": "^3.1.0",
+    "yaml": "^2.8.2"
   },
   "pnpm": {
     "overrides": {
