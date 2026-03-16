@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import { HelloButton } from 'starter-vue3'
-import { ref } from 'vue'
+import { XGPlayer } from 'xgplayer-vue'
 
-const count = ref(0)
+const testUrl = 'https://media.w3.org/2010/05/sintel/trailer.mp4'
+const testPoster = 'https://media.w3.org/2010/05/sintel/poster.png'
+
+const playerConfig = {
+  // url: testUrl,
+  title: '测试视频',
+  urls: [testUrl, testUrl],
+  poster: testPoster,
+  autoplay: false,
+  showChunkButtons: true,
+  width: '100%',
+  height: '100%',
+}
 </script>
 
 <template>
-  <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-6 px-6">
-    <h1 class="text-3xl font-semibold text-slate-900">
-      Vue 3 组件库预览
-    </h1>
-    <p class="text-slate-600">
-      点击次数：{{ count }}
-    </p>
-    <HelloButton
-      label="点我 +1"
-      @click="count += 1"
-    />
-  </main>
+  <div style="height: 100vh; width: 100%">
+    <XGPlayer v-bind="playerConfig" />
+  </div>
 </template>

@@ -1,7 +1,8 @@
-import StarterVue3 from 'starter-vue3'
 import { createApp } from 'vue'
+import XGPlayerVue from 'xgplayer-vue'
 import App from './App.vue'
+// import './style.css'
 
 createApp(App)
-  .use(StarterVue3)
+  .use(XGPlayerVue)
   .mount('#app')

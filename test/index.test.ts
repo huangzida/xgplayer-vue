@@ -1,7 +1,15 @@
+import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { XGPlayer } from '../src'
 
-describe('should', () => {
-  it('exported', () => {
-    expect(1).toEqual(1)
+describe('xGPlayer', () => {
+  it('renders properly', () => {
+    const wrapper = mount(XGPlayer, {
+      props: {
+        url: 'test.mp4',
+      },
+    })
+    expect(wrapper.exists()).toBe(true)
+    expect(wrapper.find('.xg-player').exists()).toBe(true)
   })
 })

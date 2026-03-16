@@ -17,7 +17,7 @@ export default defineConfig({
     lib: {
       cssFileName: 'index',
       entry: resolve(currentDir, 'src/index.ts'),
-      name: 'StarterVue3Components',
+      name: 'XGPlayerVue',
       fileName: 'index',
       formats: ['es'],
     },

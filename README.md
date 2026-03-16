@@ -1,98 +1,80 @@
-# starter-vue3
+# XGPlayer Vue Component
 
-Vue 3 组件库模板，基于 Vite + TypeScript + Tailwind CSS。
+A Vue 3 component wrapper for [xgplayer](https://github.com/bytedance/xgplayer).
 
-## 特性
+## Features
 
-- 使用 `.vue` 单文件组件开发组件库
-- 仅提供 ESM 产物（`index.mjs`），不提供 CommonJS
-- 输出类型声明并暴露 `index.d.mts`
-- 使用 `vite-plugin-css-injected-by-js` 自动注入样式，无需业务方手动引入 CSS
-- 内置 playground，按第三方项目方式消费 `dist` 产物验证
-- 内置 Vitest + Vue Test Utils 测试
-- 内置 GitHub Pages 预览工作流
+- 📦 **Zero Config**: Styles are automatically injected, no need to import CSS manually.
+- 🎨 **Tailwind CSS**: Built-in Tailwind CSS support for custom plugins and controls.
+- 🚀 **Vue 3**: Native Vue 3 implementation with TypeScript support.
+- 🧩 **Plugins**: Includes useful plugins like Next/Prev chunk buttons.
 
-## 项目结构
+## Installation
 
-```txt
-.
-├─ src/
-│  ├─ components/
-│  │  └─ HelloButton.vue
-│  ├─ index.ts
-│  ├─ styles.css
-│  └─ env.d.ts
-├─ playground/
-│  ├─ App.vue
-│  ├─ main.ts
-│  └─ vite.config.ts
-├─ test/
-│  └─ hello-button.test.ts
-└─ .github/workflows/
-   └─ pages.yml
+```bash
+npm install xgplayer-vue
+# or
+pnpm add xgplayer-vue
 ```
 
-## 本地开发
+## Usage
+
+You don't need to import any CSS files, they are automatically injected when the component is loaded.
+
+```vue
+<script setup lang="ts">
+import { XGPlayer } from 'xgplayer-vue';
+
+const playerConfig = {
+  url: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+  poster: 'https://media.w3.org/2010/05/sintel/poster.png',
+  autoplay: false,
+  width: '100%',
+  height: '100%',
+};
+</script>
+
+<template>
+  <XGPlayer v-bind="playerConfig" />
+</template>
+```
+
+## Props
+
+- `url`: Video URL (string)
+- `urls`: Array of video URLs for multi-part playback (string[])
+- `poster`: Poster image URL
+- `autoplay`: Boolean (default: true)
+- `width`: Width (default: 100%)
+- `height`: Height (default: 100%)
+- `volume`: Default volume (0-100)
+- `playbackRate`: Array of playback rates (default: [0.5, 0.75, 1, 1.5, 2])
+- `isLive`: Boolean (default: false)
+- `muted`: Boolean (default: true)
+- `title`: Video title
+- `cssFullscreen`: Enable CSS fullscreen
+- `download`: Enable download
+- `enableContextmenu`: Enable context menu
+- `tags`: Progress dots configuration
+- `plugins`: Array of xgplayer plugins
+- ... and more xgplayer options
+
+## Events
+
+- `ended`: Emitted when playback ends
+
+## Development
 
 ```bash
 pnpm install
+pnpm dev
+pnpm build
+```
+
+## Preview
+
+To preview the component in a simulated third-party environment:
+
+```bash
 pnpm run preview
 ```
-
-`preview` 会先执行构建，再启动 playground，确保你看到的是“第三方消费打包产物”的结果。
-
-## 构建产物
-
-```bash
-pnpm run build
-```
-
-构建后默认输出到 `dist/`：
-
-- `dist/index.mjs`：库 ESM 入口
-- `dist/index.d.mts`：对外暴露类型入口
-
-`package.json` 的导出策略是 import-only：
-
-- `exports["."].import` -> `./dist/index.mjs`
-- `exports["."].types` -> `./dist/index.d.mts`
-
-## 在第三方项目中使用
-
-```ts
-import StarterVue3, { HelloButton } from 'starter-vue3'
-```
-
-```ts
-import StarterVue3 from 'starter-vue3'
-import { createApp } from 'vue'
-import App from './App.vue'
-
-createApp(App).use(StarterVue3).mount('#app')
-```
-
-## 质量检查
-
-```bash
-pnpm run lint
-pnpm run typecheck
-pnpm run test
-```
-
-## GitHub Pages 预览
-
-- 推送到 `main` 分支后，`pages.yml` 会自动构建 playground 并部署到 GitHub Pages
-- 本地可先执行 `pnpm run preview:build` 验证 pages 构建结果
-- 在线预览地址：https://huangzida.github.io/starter-vue3/
-
-## 发布
-
-推荐使用 npm Trusted Publisher：
-
-1. 首次手动执行 `pnpm publish`，在 npm 创建包
-2. 在 npm 包页面配置 GitHub 仓库信任关系
-3. 后续使用 `pnpm run release`，由 GitHub Actions 完成发布流程
-
-## License
-
-[MIT](./LICENSE) License © [huangzida](https://github.com/huangzida) <398926656@qq.com>

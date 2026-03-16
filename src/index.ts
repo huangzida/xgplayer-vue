@@ -1,11 +1,11 @@
 import type { App } from 'vue'
-import HelloButton from './components/HelloButton.vue'
-import './styles.css'
+import XGPlayer from './components/XGPlayer/index.vue'
+import './styles/index.css'
 
-export { HelloButton }
+export { XGPlayer }
 
 export default {
   install(app: App) {
-    app.component('HelloButton', HelloButton)
+    app.component('XGPlayer', XGPlayer)
   },
 }
